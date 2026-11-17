@@ -1,0 +1,8 @@
+# org = "pdq" # Optional; normally selected and remembered in the TUI.
+# author = "dkarter" # Default: the user logged into gh.
+interval = "60s"
+stale_days = 14
+workers = 4
+
+# [repo_paths]
+# "pdq/houston" = "~/dev/houston"
