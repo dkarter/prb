@@ -50,9 +50,9 @@ jobs:
           mkdir -p dist
           for os in darwin linux; do
             for arch in amd64 arm64; do
-              package="prboard-${os}-${arch}"
-              GOOS="$os" GOARCH="$arch" go build -trimpath -o dist/prboard ./cmd/prboard
-              tar -czf "dist/$package.tar.gz" -C dist prboard
+              package="prb-${os}-${arch}"
+              GOOS="$os" GOARCH="$arch" go build -trimpath -o dist/prb ./cmd/prb
+              tar -czf "dist/$package.tar.gz" -C dist prb
             done
           done
           cd dist

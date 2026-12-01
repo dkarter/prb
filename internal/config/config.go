@@ -63,7 +63,7 @@ func Load(args []string, out io.Writer) (Config, error) {
 	} else if explicit || !errors.Is(err, os.ErrNotExist) {
 		return c, fmt.Errorf("config: %w", err)
 	}
-	fs := flag.NewFlagSet("prboard", flag.ContinueOnError)
+	fs := flag.NewFlagSet("prb", flag.ContinueOnError)
 	fs.SetOutput(out)
 	fs.StringVar(&path, "config", path, "configuration file")
 	fs.StringVar(&c.Org, "org", c.Org, "GitHub organization (default: remembered TUI selection)")

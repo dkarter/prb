@@ -2,7 +2,7 @@
 
 Go TUI for triaging GitHub PRs within one organization. Monitoring is read-only.
 
-- `cmd/prboard`: CLI entry point.
+- `cmd/prb`: CLI entry point.
 - `internal/board`: Pure classification and required-CI summaries.
 - `internal/github`: Read-only `gh api` subprocesses, pagination, and check rules.
 - `internal/tui`: Bubble Tea v2 board and details.

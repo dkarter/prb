@@ -54,7 +54,7 @@ func run() error {
 
 func main() {
 	if err := run(); err != nil {
-		fmt.Fprintln(os.Stderr, "prboard:", err)
+		fmt.Fprintln(os.Stderr, "prb:", err)
 		os.Exit(1)
 	}
 }

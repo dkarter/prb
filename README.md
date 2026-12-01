@@ -14,28 +14,28 @@ directly.
 
 ```sh
 MISE_USE_VERSIONS_HOST=false MISE_GITHUB_USE_GIT_CREDENTIALS=true \
-  mise use --global github:dkarter/prb@1.0.0
-prboard
+  mise use --global --fuzzy --tool-option minimum_release_age=0s github:dkarter/prb@latest
+prb
 ```
 
 Running prboard requires an authenticated [GitHub CLI](https://cli.github.com/).
 To run from source, use Go 1.27+.
 
 ```sh
-go run ./cmd/prboard
+go run ./cmd/prb
 ```
 
 Or install the binary from this checkout:
 
 ```sh
-go install ./cmd/prboard
-prboard
+go install ./cmd/prb
+prb
 ```
 
 Try the UI without GitHub:
 
 ```sh
-go run ./cmd/prboard --demo
+go run ./cmd/prb --demo
 ```
 
 Choose an organization in the TUI on first launch. Press `O` to change it.
@@ -107,7 +107,7 @@ columns. Fetches run in the background and never overlap.
 
 ## Send work to OpenCode
 
-Run prboard inside Herdr. Select a card and press `a`, write your instruction,
+Run `prb` inside Herdr. Select a card and press `a`, write your instruction,
 then press Ctrl-S. Enter inserts a newline. Escape keeps the draft in memory
 without sending it.
 
@@ -148,8 +148,8 @@ Flags override the file. Use `--config PATH` to select another file.
 Refresh intervals must be between 15 seconds and 24 hours.
 
 ```sh
-prboard --org pdq --interval 2m --stale-days 21
-prboard --org pdq --json
+prb --org pdq --interval 2m --stale-days 21
+prb --org pdq --json
 ```
 
 `--json` fetches once and emits the same classified snapshot used by the TUI.

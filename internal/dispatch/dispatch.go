@@ -182,7 +182,7 @@ func agentName(pr board.PR) string {
 
 func (c *Client) Send(ctx context.Context, pr board.PR, prompt string) (Result, error) {
 	if !c.Enabled {
-		return Result{}, errors.New("agent handoff requires running prboard inside Herdr")
+		return Result{}, errors.New("agent handoff requires running prb inside Herdr")
 	}
 	if strings.TrimSpace(prompt) == "" || len(prompt) > 32*1024 {
 		return Result{}, errors.New("write an instruction of at most 32 KB")
