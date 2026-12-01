@@ -8,14 +8,18 @@ Built with Go, Bubble Tea, Bubbles, and Lip Gloss.
 ## Run
 
 Install the release binary globally with Mise on macOS or Linux (arm64 or
-x86-64). Mise needs GitHub credentials with access to this private repository.
+x86-64). The private repository requires GitHub credentials with read access.
+If your Git credential helper has access, let Mise use it and query GitHub
+directly.
 
 ```sh
-mise use --global github:dkarter/prb@latest
+MISE_USE_VERSIONS_HOST=false MISE_GITHUB_USE_GIT_CREDENTIALS=true \
+  mise use --global github:dkarter/prb@1.0.0
 prboard
 ```
 
-Requires Go 1.27+ and an authenticated [GitHub CLI](https://cli.github.com/).
+Running prboard requires an authenticated [GitHub CLI](https://cli.github.com/).
+To run from source, use Go 1.27+.
 
 ```sh
 go run ./cmd/prboard
