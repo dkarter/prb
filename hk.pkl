@@ -1,10 +1,26 @@
 amends "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Config.pkl"
 import "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Builtins.pkl"
 
+local jactionlint = new Step {
+  glob = List(
+    ".github/workflows/*.yaml",
+    ".github/workflows/*.yml",
+    ".github/dependabot.y*ml",
+    "**/action.yml",
+    "**/action.yaml"
+  )
+  batch = true
+  diagnostic_format = "sarif"
+  check = "jactionlint --format sarif {{files}}"
+  check_diff = "hk util sarif-diff -- jactionlint --format sarif {{files}}"
+  fix = "jactionlint --fix {{files}}"
+}
+
 hooks {
   ["check"] {
     steps {
       ["go-fmt"] = Builtins.go_fmt
+      ["jactionlint"] = jactionlint
     }
   }
 
@@ -12,6 +28,7 @@ hooks {
     fix = true
     steps {
       ["go-fmt"] = Builtins.go_fmt
+      ["jactionlint"] = jactionlint
     }
   }
 

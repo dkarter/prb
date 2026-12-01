@@ -7,6 +7,14 @@ Built with Go, Bubble Tea, Bubbles, and Lip Gloss.
 
 ## Run
 
+Install the release binary globally with Mise on macOS or Linux (arm64 or
+x86-64). Mise needs GitHub credentials with access to this private repository.
+
+```sh
+mise use --global github:dkarter/prb@latest
+prboard
+```
+
 Requires Go 1.27+ and an authenticated [GitHub CLI](https://cli.github.com/).
 
 ```sh
@@ -174,7 +182,7 @@ in `gh`; prboard does not read or store tokens.
 
 ## Development
 
-Mise pins Go, gh, hk, and Betterleaks. No fnox or separate formatter is needed.
+Mise pins Go, gh, hk, Betterleaks, jactionlint, and ShellCheck.
 
 ```sh
 mise trust
@@ -183,8 +191,9 @@ hk install --mise
 mise run check
 ```
 
-`mise run check` checks Go formatting, runs vet and race tests, and scans project
-files with Betterleaks. hk checks staged formatting and secrets before commit,
+`mise run check` checks Go formatting, runs vet and race tests, lints GitHub
+Actions workflows, and scans project files with Betterleaks.
+hk checks staged formatting and secrets before commit,
 then runs the full check task before push. Secret scans redact matches and do
 not validate them against live APIs.
 
